@@ -1,0 +1,10 @@
+{
+  "name": "glass-pc-render-bench",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.66.1",
+    "three": "0.187.0",
+    "three-gpu-pathtracer": "0.0.31",
+    "three-mesh-bvh": "0.10.1"
+  }
+}

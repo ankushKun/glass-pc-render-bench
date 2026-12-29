@@ -1,0 +1,8 @@
+
+float hue(vec3 c) { float a = max(c.r, max(c.g, c.b)), b = min(c.r, min(c.g, c.b)), d = a - b; if (d <= 0.) return 0.; float h = a == c.r ? (c.g - c.b) / d : a == c.g ? (c.b - c.r) / d + 2. : (c.r - c.g) / d + 4.; h /= 6.; return h < 0. ? h + 1. : h; }
+float curve(float x) { float s = x < .606060606 ? -.565675607 : .715198286, t = max(2.4 * (x - .606060606) / s, 0.); return s * (t / pow(1. + t * sqrt(t), 2. / 3.)) + .489437090; }
+vec3 agx(vec3 x, float slope) {
+  const mat3 A = mat3(.544812996, .140415538, .088811903, .373796137, .754143246, .178885106, .081390866, .105441215, .732302991), B = mat3(1.964894029, -.299309079, -.164356444, -.856007909, 1.326391892, -.238207402, -.108886120, -.027082813, 1.402563846);
+  vec3 c = A * max(x, vec3(0)); float ph = hue(c); vec3 l = (log2(max(c, vec3(1e-10))) + 12.47393119) / 16.5; l = clamp((l - 10. / 16.5) * slope + 10. / 16.5, -10., 10.); vec3 y = pow(max(vec3(curve(l.r), curve(l.g), curve(l.b)), vec3(0)), vec3(2.4));
+  float mx = max(y.r, max(y.g, y.b)), mn = min(y.r, min(y.g, y.b)), d = mx - mn; if (d > 1e-12 && mx > 0.) { float qh = hue(y), dh = qh - ph; if (dh > .5) qh -= 1.; else if (dh < -.5) qh += 1.; float h = fract(ph + .4 * (qh - ph)) * 6.; y = vec3(mn) + clamp(abs(mod(h + vec3(0, 4, 2), 6.) - 3.) - 1., 0., 1.) * d; }
+  y = B * y; float m = min(y.r, min(y.g, y.b)); if (m < 0.) { const vec3 w = vec3(.21035114, .64979777, .13985109); float Y = dot(y, w); Y = mix(2. * Y - m, Y, Y > 0. ? clamp(pow(Y, .08), 0., 1.) : 0.); vec3 o = y - m; float n = dot(o, w); n = mix(2. * n, n, n > 0. ? clamp(pow(n, .08), 0., 1.) : 0.); y = o * (n > Y ? Y / max(n, 1e-12) : 1.); } return clamp(y, 0., 1.); }
