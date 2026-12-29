@@ -89,6 +89,10 @@ The measured numbers are in [results/experiments/timings.json](results/experimen
 
 The scene folder holds `parts.glb` (shapes), raw float tables for objects, spinning parts, materials, lamps and the camera, and PNG textures. The columns are described at the top of `scene/build.py` and in `render/blend.py`.
 
+## License
+
+[MIT](LICENSE), for the code, the scene and the renders.
+
 ## Credits
 
 `render/agx.glsl` and the AgX code in `render/post.py` follow Bloodshot's colour grading, so three.js pictures get the same look. Bloodshot is Copyright (c) 2026 Anomaly, under the [MIT License](THIRD-PARTY-LICENSE).
