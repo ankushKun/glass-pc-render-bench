@@ -10,7 +10,7 @@ blender() { $BLENDER -b --factory-startup -P render/blend.py -- "$@" 2>&1 | grep
 
 case $1 in
   commits) # 1: trace time of five commits between 0.1.1 and dev, there and back again
-    C=(5ce2a3b e2838ca ebc2511 cbe59d2 ae373b9)
+    C=(${=COMMITS:-5ce2a3b e2838ca ebc2511 cbe59d2 ae373b9}) # COMMITS="abc1234 def5678" times others
     for c in $C; do
       d=engines/c-$c
       if [[ ! -d $d ]]; then

@@ -61,7 +61,7 @@ Bloodshot's setup installs Open Image Denoise in `~/.local/opt`. To use another 
 
 ## Experiments
 
-These back the [Bloodshot](https://github.com/anomalyco/bloodshot/issues) feedback issue. Run them with `experiments/run.sh NAME`.
+These back the [Bloodshot feedback issue](https://github.com/anomalyco/bloodshot/issues/801). Run them with `experiments/run.sh NAME`.
 
 | Name | What it shows |
 |---|---|
