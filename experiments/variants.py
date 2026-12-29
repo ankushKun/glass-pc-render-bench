@@ -1,4 +1,5 @@
-"""Changed copies of the scene for the experiments. variants.py   job/ -> job-few-lamps, job-tank, job-faint, job-held"""
+"""Changed copies of the scenes for the experiments.
+variants.py   job/ -> job-few-lamps, job-tank, job-faint, job-held, job-nocoat; job-ram/ -> job-ram-still, if there is one"""
 
 import json
 import shutil
@@ -47,4 +48,23 @@ s = bytearray((W / "job/spin.bin").read_bytes())
 for k in range(len(s) // SPIN):
     s[k * SPIN + 56 : k * SPIN + 60] = struct.pack("<f", 0.0)
 (held / "spin.bin").write_bytes(s)
-print("job-few-lamps, job-tank, job-faint, job-held")
+
+# every material without its clear coat
+m = bytearray((W / "job/mat.bin").read_bytes())
+for k in range(len(m) // MAT):
+    m[k * MAT + 48 : k * MAT + 52] = struct.pack("<f", 0.0)
+(copy("job-nocoat") / "mat.bin").write_bytes(m)
+
+# picture 34 of the ram, with wool that stands still while the shutter is open
+if (W / "job-ram/anim/wool_0034.bin").exists():
+    s = W / "job-ram-still"
+    (s / "anim").mkdir(parents=True, exist_ok=True)
+    for f in [*(W / "job-ram").glob("*.*")]:
+        shutil.copy(f, s / f.name)
+    for f in ("scarf_0034", "scarf_uv", "wool_strands"):
+        shutil.copy(W / f"job-ram/anim/{f}.bin", s / "anim")
+    b = bytearray((W / "job-ram/anim/wool_0034.bin").read_bytes())
+    for k in range(8, len(b), 80):  # a knot is ten numbers for the open shutter and ten for the closed one
+        b[k + 40 : k + 80] = b[k : k + 40]
+    (s / "anim/wool_0034.bin").write_bytes(b)
+print("done")

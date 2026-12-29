@@ -2,7 +2,7 @@
 // moment, place on the lens, place in the pixel and five lamp points. Light between things comes from a cube picture taken in the middle of the case
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { load, vdc } from "/common.js";
+import { load, shapes, vdc } from "/common.js";
 const q = new URLSearchParams(location.search),
   W = +q.get("w"),
   H = +q.get("h"),
@@ -42,7 +42,7 @@ for (const m of J.materials) {
     m.blendSrc = THREE.OneFactor;
     m.blendDst = THREE.OneMinusSrcAlphaFactor;
   } else if (m.transmission) {
-    m.thickness = m.name === "coolant" ? 0.1 : m.name === "coolant_big" ? 0.42 : 0.1;
+    m.thickness = { coolant_big: 0.42, water: 0.5 }[m.name] ?? 0.1;
     m.roughness = 0.02;
   }
 }
@@ -72,6 +72,44 @@ const rot = J.turning.map((t) => {
   scene.add(o);
   return o;
 });
+const mov = J.moving.map((t) => {
+  const o = new THREE.Mesh(J.geo[t.part], J.materials[t.mat]);
+  o.matrixAutoUpdate = false;
+  o.castShadow = o.receiveShadow = true;
+  scene.add(o);
+  return o;
+});
+// shapes that change are uploaded once a picture; their way through the open shutter is a morph
+const live = new Map();
+async function reshape(f) {
+  for (const a of await shapes(J.info, f)) {
+    let o = live.get(a.name);
+    if (!o) {
+      o = new THREE.Mesh(new THREE.BufferGeometry(), J.materials[a.mat]);
+      o.castShadow = !J.materials[a.mat].transmission;
+      o.receiveShadow = true;
+      o.frustumCulled = false;
+      scene.add(o);
+      live.set(a.name, o);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(a.P, 3));
+    g.setAttribute("normal", new THREE.BufferAttribute(a.N, 3));
+    if (a.uv) g.setAttribute("uv", new THREE.BufferAttribute(a.uv, 2));
+    g.setIndex(new THREE.BufferAttribute(a.I, 1));
+    g.morphAttributes.position = [new THREE.BufferAttribute(a.step, 3)];
+    g.morphTargetsRelative = true;
+    o.geometry.dispose();
+    o.geometry = g;
+    o.updateMorphTargets();
+  }
+}
+const place = (f, u) => {
+  J.turning.forEach((t, i) => rot[i].matrix.copy(J.turned(t, f + u)));
+  mov.forEach((o, i) => o.matrix.copy(J.moved(i, f, u)));
+  for (const o of live.values()) o.morphTargetInfluences[0] = u * 2;
+};
+await reshape(0);
 const spots = [...Array(NL)].map(() => {
   const l = new THREE.SpotLight(0xffffff, 1, 0, (68 * Math.PI) / 180, 0, 2);
   l.castShadow = true;
@@ -127,10 +165,10 @@ const t1 = performance.now(),
   cube = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType }),
   cc = new THREE.CubeCamera(0.05, 40, cube),
   pm = new THREE.PMREMGenerator(renderer);
-cc.position.set(0.45, 2.75, 1.45);
+cc.position.set(...(J.info.probe ?? [0.45, 2.75, 1.45]));
 scene.add(cc);
-J.turning.forEach((t, i) => rot[i].matrix.copy(J.turned(t, 0)));
-const pa = plan(PR, new THREE.Vector3(0.4, 2.5, 0.6));
+place(0, 0);
+const pa = plan(PR, J.info.probe ? cc.position : new THREE.Vector3(0.4, 2.5, 0.6));
 scene.updateMatrixWorld(true);
 for (let b = 0; b < 2; b++) {
   const next = [];
@@ -218,7 +256,7 @@ function picture(f) {
   renderer.clear();
   for (let s = 0; s < S; s++) {
     const u = vdc(s, 2) + 0.5 / S;
-    J.turning.forEach((t, i) => rot[i].matrix.copy(J.turned(t, f + u * 0.5)));
+    place(f, u * 0.5);
     lamps(all, S, s);
     scene.environment = probes[s % PR];
     shoot(f, u * 0.5, Math.sqrt((s + 0.5) / S), s * 2.39996323, vdc(s + 1, 3) - 0.5, vdc(s + 1, 5) - 0.5);
@@ -234,6 +272,7 @@ window.run = async (list) => {
     w = [];
   for (const f of list) {
     const t2 = performance.now();
+    await reshape(f);
     picture(f);
     const b = new Uint8Array(W * H * 4),
       p = renderer.readRenderTargetPixelsAsync(out, 0, 0, W, H, b).then(() => {

@@ -3,7 +3,8 @@ import * as THREE from "three/webgpu";
 import { WebGPUPathTracer } from "three-gpu-pathtracer/webgpu";
 import { PhysicalCamera } from "/npm/three-gpu-pathtracer/src/objects/PhysicalCamera.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { load } from "/common.js";
+import { load, shapes } from "/common.js";
+import { MeshBVH, SAH } from "three-mesh-bvh";
 import { AuxDebugMaterial } from "/npm/three-gpu-pathtracer/src/webgpu/materials/debug/AuxDebugMaterial.js";
 const q = new URLSearchParams(location.search),
   W = +q.get("w"),
@@ -43,7 +44,43 @@ const add = (part, mat, M) => {
 };
 for (const m of J.materials) if (m.transmission) m.side = THREE.DoubleSide;
 for (const t of J.things) add(t.part, t.mat, t.M);
-const rot = J.turning.map((t) => add(t.part, t.mat, t.M));
+const rot = J.turning.map((t) => add(t.part, t.mat, t.M)),
+  mov = J.moving.map((t) => add(t.part, t.mat, new THREE.Matrix4())),
+  live = new Map();
+// shapes that change: a new surface gets a new search tree, a bent one keeps its tree and only refits it
+async function reshape(f, u, fresh) {
+  if (!J.info.anim) return;
+  if (fresh) {
+    reshape.now = await shapes(J.info, f);
+    for (const a of reshape.now) {
+      let o = live.get(a.name);
+      if (!o) {
+        o = new THREE.Mesh(new THREE.BufferGeometry(), J.materials[a.mat]);
+        o.matrixAutoUpdate = false;
+        scene.add(o);
+        live.set(a.name, o);
+      }
+      if (!a.fixed || !o.geometry.boundsTree) {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(a.P.length), 3));
+        g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(a.N), 3));
+        g.setAttribute("uv", new THREE.BufferAttribute(a.uv ?? new Float32Array((a.P.length / 3) * 2), 2));
+        g.setIndex(new THREE.BufferAttribute(new Uint32Array(a.I), 1));
+        o.geometry.dispose();
+        o.geometry = g;
+      } else o.geometry.attributes.normal.array.set(a.N);
+    }
+  }
+  for (const a of reshape.now) {
+    const g = live.get(a.name).geometry,
+      p = g.attributes.position.array;
+    for (let i = 0; i < p.length; i++) p[i] = a.P[i] + a.step[i] * u * 2;
+    g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true;
+    if (g.boundsTree) g.boundsTree.refit();
+    else g.boundsTree = new MeshBVH(g, { strategy: SAH, targetLeafSize: 5 });
+  }
+}
+await reshape(0, 0, true);
 for (const l of J.lights) {
   const g = 1 / (Math.PI * l.w * l.h),
     L = new THREE.RectAreaLight(new THREE.Color(l.flux[0] * g, l.flux[1] * g, l.flux[2] * g), 1, l.w, l.h);
@@ -62,6 +99,7 @@ const pose = (f, u) => {
   cam.bokehSize = c.lens * 2000;
   cam.focusDistance = c.focus;
   J.turning.forEach((t, i) => rot[i].matrix.copy(J.turned(t, f + u)));
+  mov.forEach((o, i) => o.matrix.copy(J.moved(i, f, u)));
   scene.updateMatrixWorld(true);
 };
 pose(0, 0);
@@ -133,8 +171,13 @@ window.run = async (list) => {
     let n = 0;
     for (let k = 0; k < K; k++) {
       pose(f, ((k + 0.5) / K) * 0.5);
-      pt.updateCamera();
-      pt.updateTransforms();
+      if (J.info.anim) {
+        await reshape(f, ((k + 0.5) / K) * 0.5, k === 0);
+        await pt.setScene(scene, cam);
+      } else {
+        pt.updateCamera();
+        pt.updateTransforms();
+      }
       n += await settle();
       for (const [i, b] of (aux ? [null, "albedo", "normal"] : [null]).entries()) {
         const a = await grab(b),

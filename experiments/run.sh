@@ -1,12 +1,12 @@
 #!/bin/zsh
-# run.sh commits|samples|tree|lamps|faint|held   the experiments behind the Bloodshot issue. Pictures and logs go to out/x
+# run.sh commits|samples|tree|lamps|faint|held|wool|flat|coat   the experiments behind the Bloodshot issue. Pictures and logs go to out/x
 W=${0:a:h:h}
 cd $W
 BLENDER=${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}
 X=$W/out/x
 b=$W/render/blood.sh
 blender() { $BLENDER -b --factory-startup -P render/blend.py -- "$@" 2>&1 | grep -E "FRAME|rror:"; }
-[[ -d job-tank ]] || python3 experiments/variants.py
+[[ -d job-nocoat && ( ! -d job-ram || -d job-ram-still ) ]] || python3 experiments/variants.py
 
 case $1 in
   commits) # 1: trace time of five commits between 0.1.1 and dev, there and back again
@@ -52,6 +52,26 @@ case $1 in
     for v in stable dev; do JOB=job-held $b $v $X/held-$v 960x540 32 f10,f11,f12 BLOODSHOT_DENOISE_AUX=prefilter; done
     node render/three.mjs path job-held $X/held-path 960x540 64 10,11,12 k=8
     node render/three.mjs fast job-held $X/held-fast 960x540 64 10,11,12
+    ;;
+  wool) # hair shading and moving hair, and what a sample of wool costs as their number grows. Needs scene/more.sh ram
+    export BENCH_AT=,34,
+    for v in stable dev; do
+      for j in job-ram job-ram-still; do
+        JOB=$j $b $v $X/wool-$v-$j-hair 960x540 16 f34
+        JOB=$j $b $v $X/wool-$v-$j-plain 960x540 16 f34 BENCH_PLAIN_HAIR=1
+      done
+    done
+    for n in 8 16 32 64; do JOB=job-ram $b dev $X/wool-dev-$n 960x540 $n f34; done
+    ;;
+  flat) # the same without the flat sample loop. Needs scene/more.sh ram
+    for n in 32 64; do JOB=job-ram BENCH_AT=,34, $b dev $X/flat-off-$n 960x540 $n f34 BLOODSHOT_ADAPTIVE_ERROR=0.0001; done
+    $b dev $X/flat-off-pc 960x540 32 f0,f62,f92 BLOODSHOT_ADAPTIVE_ERROR=0.0001
+    ;;
+  coat) # white panels with and without a clear coat
+    for j in job job-nocoat; do
+      JOB=$j $b dev $X/coat-dev-$j 960x540 96 f0
+      blender $j $X/coat-blender-$j size=960x540 spp=96 at=0
+    done
     ;;
   *) sed -n 2p $0; exit 1 ;;
 esac

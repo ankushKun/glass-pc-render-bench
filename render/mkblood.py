@@ -19,6 +19,24 @@ names = [g["nodes"][i]["name"] for i in g["scenes"][0]["nodes"]]
 info = json.loads((job / "scene.json").read_text())
 np.array([names.index(p) for p in info["parts"]], "<f4").tofile(job / "order.bin")
 
+# what the film can't read from JSON, as numbers: surroundings, pictures to load, moving parts, then for each changing
+# shape: which, hair or not, material, strands a lock, radius
+NAMES = ["water", "scarf", "wool"]
+rec = [*info["env"], len(info["textures"]), info.get("moving", 0)]
+for a in info.get("anim", []):
+    rec += [
+        NAMES.index(a["name"]),
+        a["kind"] == "hair",
+        info["materials"].index(a["material"]),
+        a.get("strands", 0),
+        a.get("radius", 0),
+    ]
+np.array(rec, "<f4").tofile(job / "film.bin")
+for i, t in enumerate(info["textures"]):
+    (job / f"tex{i}.png").write_bytes((job / f"{t}.png").read_bytes())
+if not (job / "move.bin").exists():
+    np.zeros(1, "<f4").tofile(job / "move.bin")
+
 film = (W / "render/bench.blood").read_text()
 
 
@@ -28,7 +46,7 @@ def change(old, new):
     film = film.replace(old, new)
 
 
-if engine != "dev":
+if not engine.startswith("dev"):
     change("deep: true, ", "")
 if "pass" in sys.argv[3:]:
     a = film.index("        let x = pole.cross(d).unit()")

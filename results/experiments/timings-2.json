@@ -1,0 +1,163 @@
+{
+ "unit": "trace_ms, 960x540. The wool picture is f34. dev is 95dba65, dev-new is c5612c0 of 30 December 2026",
+ "wool_by_samples": {
+  "dev": {
+   "4": [
+    1249.7
+   ],
+   "8": [
+    2513.0
+   ],
+   "16": [
+    6030.7
+   ],
+   "32": [
+    18735.7
+   ],
+   "64": [
+    64767.0
+   ]
+  },
+  "dev_plain_shading": {
+   "8": [
+    856.5
+   ],
+   "64": [
+    19030.9
+   ]
+  },
+  "dev_hair_that_stands_still": {
+   "8": [
+    1255.9
+   ],
+   "64": [
+    25742.7
+   ]
+  },
+  "dev_new": {
+   "8": [
+    2509.8
+   ],
+   "32": [
+    18722.0
+   ],
+   "64": [
+    64736.8
+   ]
+  }
+ },
+ "wool_256_samples_f34_f94": {
+  "0.1.1": [
+   692985,
+   946040
+  ],
+  "dev": [
+   701265,
+   954477
+  ]
+ },
+ "wool_16_samples_two_rounds": {
+  "stable, moving, hair shading": [
+   6193.5,
+   6160.7
+  ],
+  "stable, moving, plain shading": [
+   2319.4,
+   2216.4
+  ],
+  "stable, still, hair shading": [
+   4406.4,
+   4306.3
+  ],
+  "stable, still, plain shading": [
+   1732.0,
+   1722.2
+  ],
+  "dev, moving, hair shading": [
+   5985.3,
+   6086.1
+  ],
+  "dev, moving, plain shading": [
+   1911.9,
+   1921.4
+  ],
+  "dev, still, hair shading": [
+   2821.7,
+   2814.1
+  ],
+  "dev, still, plain shading": [
+   1078.5,
+   1077.8
+  ]
+ },
+ "flat_loop_off_with_ADAPTIVE_ERROR_0.0001": {
+  "wool_32": [
+   9860.8
+  ],
+  "wool_64": [
+   27770.5
+  ],
+  "wool_256": [
+   343063.4
+  ],
+  "wool_32_on_0.1.1": [
+   9785.6
+  ],
+  "wool_32_dev_new": [
+   9783.3
+  ],
+  "water_32_f40_f94": [
+   3119.0,
+   3769.3
+  ],
+  "water_32_f40_f94_normal": [
+   3344.7,
+   4269.6
+  ],
+  "pc_32_f0_f62_f92": [
+   2908.4,
+   4313.4,
+   3694.2
+  ],
+  "pc_768_f0": [
+   86131.5
+  ]
+ },
+ "dev_new_after_813": {
+  "pc_32_f0_f62_f92": [
+   2637.1,
+   4159.8,
+   3469.6
+  ],
+  "pc_32_same_hour_dev": [
+   2659.9,
+   4216.1,
+   3500.1
+  ],
+  "pc_32_same_hour_0.1.1": [
+   2109.8,
+   3396.2,
+   2851.0
+  ],
+  "pc_128_f0": [
+   10370.7
+  ],
+  "pc_768_f0": [
+   72534.0
+  ],
+  "water_32_f40_f94": [
+   3307.7,
+   4204.0
+  ]
+ },
+ "clear_coat_mean_level_of_the_white_panel": {
+  "coat 0.5": {
+   "blender": 149.8,
+   "dev": 140.4
+  },
+  "no coat": {
+   "blender": 150.9,
+   "dev": 148.9
+  }
+ }
+}

@@ -1,0 +1,211 @@
+[
+ {
+  "name": "ram-hd-blender-0",
+  "job": "job-ram",
+  "engine": "blender",
+  "size": "1920x1080",
+  "spp": 28,
+  "at": "34",
+  "opt": []
+ },
+ {
+  "name": "ram-hd-stable-0",
+  "job": "job-ram",
+  "engine": "stable",
+  "size": "1920x1080",
+  "spp": 31,
+  "at": "34",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-hd-dev-0",
+  "job": "job-ram",
+  "engine": "dev",
+  "size": "1920x1080",
+  "spp": 33,
+  "at": "34",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-hd-path-0",
+  "job": "job-ram",
+  "engine": "path",
+  "size": "1920x1080",
+  "spp": 104,
+  "at": "34",
+  "opt": [
+   "k=4"
+  ]
+ },
+ {
+  "name": "ram-hd-fast-0",
+  "job": "job-ram",
+  "engine": "fast",
+  "size": "1920x1080",
+  "spp": 64,
+  "at": "34",
+  "opt": []
+ },
+ {
+  "name": "ram-hd-fast-1",
+  "job": "job-ram",
+  "engine": "fast",
+  "size": "1920x1080",
+  "spp": 64,
+  "at": "34",
+  "opt": []
+ },
+ {
+  "name": "ram-hd-path-1",
+  "job": "job-ram",
+  "engine": "path",
+  "size": "1920x1080",
+  "spp": 104,
+  "at": "34",
+  "opt": [
+   "k=4"
+  ]
+ },
+ {
+  "name": "ram-hd-dev-1",
+  "job": "job-ram",
+  "engine": "dev",
+  "size": "1920x1080",
+  "spp": 33,
+  "at": "34",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-hd-stable-1",
+  "job": "job-ram",
+  "engine": "stable",
+  "size": "1920x1080",
+  "spp": 31,
+  "at": "34",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-hd-blender-1",
+  "job": "job-ram",
+  "engine": "blender",
+  "size": "1920x1080",
+  "spp": 28,
+  "at": "34",
+  "opt": []
+ },
+ {
+  "name": "ram-hd-dev-2",
+  "job": "job-ram",
+  "engine": "dev",
+  "size": "1920x1080",
+  "spp": 33,
+  "at": "34",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-hd-fast-2",
+  "job": "job-ram",
+  "engine": "fast",
+  "size": "1920x1080",
+  "spp": 64,
+  "at": "34",
+  "opt": []
+ },
+ {
+  "name": "ram-hd-blender-2",
+  "job": "job-ram",
+  "engine": "blender",
+  "size": "1920x1080",
+  "spp": 28,
+  "at": "34",
+  "opt": []
+ },
+ {
+  "name": "ram-hd-path-2",
+  "job": "job-ram",
+  "engine": "path",
+  "size": "1920x1080",
+  "spp": 104,
+  "at": "34",
+  "opt": [
+   "k=4"
+  ]
+ },
+ {
+  "name": "ram-hd-stable-2",
+  "job": "job-ram",
+  "engine": "stable",
+  "size": "1920x1080",
+  "spp": 31,
+  "at": "34",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-clip-fast",
+  "job": "job-ram",
+  "engine": "fast",
+  "size": "960x540",
+  "spp": 64,
+  "at": "0-96",
+  "opt": [],
+  "limit": 7000
+ },
+ {
+  "name": "ram-clip-blender",
+  "job": "job-ram",
+  "engine": "blender",
+  "size": "960x540",
+  "spp": 28,
+  "at": "0-96",
+  "opt": [],
+  "limit": 7000
+ },
+ {
+  "name": "ram-clip-stable",
+  "job": "job-ram",
+  "engine": "stable",
+  "size": "960x540",
+  "spp": 31,
+  "at": "0-96",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ],
+  "limit": 7000
+ },
+ {
+  "name": "ram-clip-dev",
+  "job": "job-ram",
+  "engine": "dev",
+  "size": "960x540",
+  "spp": 33,
+  "at": "0-96",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ],
+  "limit": 7000
+ },
+ {
+  "name": "ram-clip-path",
+  "job": "job-ram",
+  "engine": "path",
+  "size": "960x540",
+  "spp": 104,
+  "at": "0-96",
+  "opt": [
+   "k=4"
+  ],
+  "limit": 7000
+ }
+]

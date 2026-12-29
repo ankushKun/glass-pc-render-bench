@@ -1,0 +1,162 @@
+[
+ {
+  "name": "leak-q-blender-8",
+  "job": "job-leak",
+  "engine": "blender",
+  "size": "960x540",
+  "spp": 8,
+  "at": "40,94",
+  "opt": []
+ },
+ {
+  "name": "leak-q-stable-8",
+  "job": "job-leak",
+  "engine": "stable",
+  "size": "960x540",
+  "spp": 8,
+  "at": "40,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-q-dev-8",
+  "job": "job-leak",
+  "engine": "dev",
+  "size": "960x540",
+  "spp": 8,
+  "at": "40,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-q-path-8",
+  "job": "job-leak",
+  "engine": "path",
+  "size": "960x540",
+  "spp": 8,
+  "at": "40,94",
+  "opt": [
+   "k=4"
+  ]
+ },
+ {
+  "name": "leak-q-fast-8",
+  "job": "job-leak",
+  "engine": "fast",
+  "size": "960x540",
+  "spp": 8,
+  "at": "40,94",
+  "opt": []
+ },
+ {
+  "name": "leak-q-blender-32",
+  "job": "job-leak",
+  "engine": "blender",
+  "size": "960x540",
+  "spp": 32,
+  "at": "40,94",
+  "opt": []
+ },
+ {
+  "name": "leak-q-stable-32",
+  "job": "job-leak",
+  "engine": "stable",
+  "size": "960x540",
+  "spp": 32,
+  "at": "40,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-q-dev-32",
+  "job": "job-leak",
+  "engine": "dev",
+  "size": "960x540",
+  "spp": 32,
+  "at": "40,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-q-path-32",
+  "job": "job-leak",
+  "engine": "path",
+  "size": "960x540",
+  "spp": 32,
+  "at": "40,94",
+  "opt": [
+   "k=8"
+  ]
+ },
+ {
+  "name": "leak-q-fast-32",
+  "job": "job-leak",
+  "engine": "fast",
+  "size": "960x540",
+  "spp": 32,
+  "at": "40,94",
+  "opt": []
+ },
+ {
+  "name": "leak-ref-blender",
+  "job": "job-leak",
+  "engine": "blender",
+  "size": "960x540",
+  "spp": 512,
+  "at": "40,94",
+  "opt": [
+   "seed=7"
+  ],
+  "limit": 2400
+ },
+ {
+  "name": "leak-ref-stable",
+  "job": "job-leak",
+  "engine": "stable",
+  "size": "960x540",
+  "spp": 512,
+  "at": "40,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ],
+  "limit": 2400
+ },
+ {
+  "name": "leak-ref-dev",
+  "job": "job-leak",
+  "engine": "dev",
+  "size": "960x540",
+  "spp": 512,
+  "at": "40,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ],
+  "limit": 2400
+ },
+ {
+  "name": "leak-ref-path",
+  "job": "job-leak",
+  "engine": "path",
+  "size": "960x540",
+  "spp": 512,
+  "at": "40,94",
+  "opt": [
+   "k=16"
+  ],
+  "limit": 2400
+ },
+ {
+  "name": "leak-ref-fast",
+  "job": "job-leak",
+  "engine": "fast",
+  "size": "960x540",
+  "spp": 512,
+  "at": "40,94",
+  "opt": [],
+  "limit": 2400
+ }
+]

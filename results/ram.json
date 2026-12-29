@@ -1,0 +1,172 @@
+{
+ "blender": {
+  "samples": 28,
+  "clip": 298.52,
+  "hd": [
+   11.45,
+   11.43,
+   11.45
+  ],
+  "hd_wall": [
+   13.47,
+   13.15,
+   13.48
+  ],
+  "hd_memory": 11.79,
+  "clip_memory": 8.01,
+  "ram": 1.37,
+  "cpu": 39.5,
+  "gpu": 96.8,
+  "total": 299.1,
+  "error": 2.83,
+  "ssim": 0.9743,
+  "pictures": 96,
+  "from_blender": 0.0,
+  "quality": {
+   "8": {
+    "seconds": 1.38,
+    "error": 3.7
+   },
+   "32": {
+    "seconds": 3.92,
+    "error": 2.72
+   }
+  }
+ },
+ "stable": {
+  "samples": 31,
+  "clip": 1943.02,
+  "hd": [
+   70.1,
+   70.07,
+   70.19
+  ],
+  "hd_wall": [
+   70.67,
+   70.31,
+   70.48
+  ],
+  "hd_memory": 5.64,
+  "clip_memory": 3.65,
+  "ram": 1.8,
+  "cpu": 12.8,
+  "gpu": 99.9,
+  "total": 1943.6,
+  "error": 2.81,
+  "ssim": 0.9767,
+  "pictures": 96,
+  "from_blender": 10.1,
+  "quality": {
+   "8": {
+    "seconds": 3.11,
+    "error": 3.9
+   },
+   "32": {
+    "seconds": 21.85,
+    "error": 2.78
+   }
+  }
+ },
+ "dev": {
+  "samples": 33,
+  "clip": 2096.27,
+  "hd": [
+   75.34,
+   75.28,
+   81.06
+  ],
+  "hd_wall": [
+   76.04,
+   75.97,
+   82.07
+  ],
+  "hd_memory": 6.96,
+  "clip_memory": 3.69,
+  "ram": 1.81,
+  "cpu": 15.1,
+  "gpu": 99.9,
+  "total": 2096.9,
+  "error": 2.8,
+  "ssim": 0.9769,
+  "pictures": 96,
+  "from_blender": 10.0,
+  "quality": {
+   "8": {
+    "seconds": 2.94,
+    "error": 4.35
+   },
+   "32": {
+    "seconds": 21.81,
+    "error": 2.82
+   }
+  }
+ },
+ "path": {
+  "samples": 104,
+  "clip": 2293.91,
+  "hd": [
+   82.54,
+   82.7,
+   83.07
+  ],
+  "hd_wall": [
+   91.86,
+   91.22,
+   92.14
+  ],
+  "hd_memory": 5.68,
+  "clip_memory": 2.36,
+  "ram": 3.68,
+  "cpu": 631.8,
+  "gpu": 92.8,
+  "total": 2294.4,
+  "error": 2.97,
+  "ssim": 0.9743,
+  "pictures": 96,
+  "from_blender": 16.2,
+  "quality": {
+   "8": {
+    "seconds": 5.51,
+    "error": 5.32
+   },
+   "32": {
+    "seconds": 13.72,
+    "error": 3.76
+   }
+  }
+ },
+ "fast": {
+  "samples": 64,
+  "clip": 72.83,
+  "hd": [
+   1.0,
+   0.99,
+   1.02
+  ],
+  "hd_wall": [
+   3.74,
+   3.72,
+   3.95
+  ],
+  "hd_memory": 1.88,
+  "clip_memory": 2.13,
+  "ram": 2.27,
+  "cpu": 45.4,
+  "gpu": 97.4,
+  "total": 73.3,
+  "error": 2.72,
+  "ssim": 0.9731,
+  "pictures": 96,
+  "from_blender": 23.6,
+  "quality": {
+   "8": {
+    "seconds": 0.41,
+    "error": 7.76
+   },
+   "32": {
+    "seconds": 0.68,
+    "error": 3.65
+   }
+  }
+ }
+}

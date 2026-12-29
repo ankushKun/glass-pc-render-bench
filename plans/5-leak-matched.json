@@ -1,0 +1,211 @@
+[
+ {
+  "name": "leak-hd-blender-0",
+  "job": "job-leak",
+  "engine": "blender",
+  "size": "1920x1080",
+  "spp": 35,
+  "at": "40",
+  "opt": []
+ },
+ {
+  "name": "leak-hd-stable-0",
+  "job": "job-leak",
+  "engine": "stable",
+  "size": "1920x1080",
+  "spp": 29,
+  "at": "40",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-hd-dev-0",
+  "job": "job-leak",
+  "engine": "dev",
+  "size": "1920x1080",
+  "spp": 29,
+  "at": "40",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-hd-path-0",
+  "job": "job-leak",
+  "engine": "path",
+  "size": "1920x1080",
+  "spp": 56,
+  "at": "40",
+  "opt": [
+   "k=4"
+  ]
+ },
+ {
+  "name": "leak-hd-fast-0",
+  "job": "job-leak",
+  "engine": "fast",
+  "size": "1920x1080",
+  "spp": 64,
+  "at": "40",
+  "opt": []
+ },
+ {
+  "name": "leak-hd-fast-1",
+  "job": "job-leak",
+  "engine": "fast",
+  "size": "1920x1080",
+  "spp": 64,
+  "at": "40",
+  "opt": []
+ },
+ {
+  "name": "leak-hd-path-1",
+  "job": "job-leak",
+  "engine": "path",
+  "size": "1920x1080",
+  "spp": 56,
+  "at": "40",
+  "opt": [
+   "k=4"
+  ]
+ },
+ {
+  "name": "leak-hd-dev-1",
+  "job": "job-leak",
+  "engine": "dev",
+  "size": "1920x1080",
+  "spp": 29,
+  "at": "40",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-hd-stable-1",
+  "job": "job-leak",
+  "engine": "stable",
+  "size": "1920x1080",
+  "spp": 29,
+  "at": "40",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-hd-blender-1",
+  "job": "job-leak",
+  "engine": "blender",
+  "size": "1920x1080",
+  "spp": 35,
+  "at": "40",
+  "opt": []
+ },
+ {
+  "name": "leak-hd-dev-2",
+  "job": "job-leak",
+  "engine": "dev",
+  "size": "1920x1080",
+  "spp": 29,
+  "at": "40",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-hd-fast-2",
+  "job": "job-leak",
+  "engine": "fast",
+  "size": "1920x1080",
+  "spp": 64,
+  "at": "40",
+  "opt": []
+ },
+ {
+  "name": "leak-hd-blender-2",
+  "job": "job-leak",
+  "engine": "blender",
+  "size": "1920x1080",
+  "spp": 35,
+  "at": "40",
+  "opt": []
+ },
+ {
+  "name": "leak-hd-path-2",
+  "job": "job-leak",
+  "engine": "path",
+  "size": "1920x1080",
+  "spp": 56,
+  "at": "40",
+  "opt": [
+   "k=4"
+  ]
+ },
+ {
+  "name": "leak-hd-stable-2",
+  "job": "job-leak",
+  "engine": "stable",
+  "size": "1920x1080",
+  "spp": 29,
+  "at": "40",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "leak-clip-fast",
+  "job": "job-leak",
+  "engine": "fast",
+  "size": "960x540",
+  "spp": 64,
+  "at": "0-96",
+  "opt": [],
+  "limit": 7000
+ },
+ {
+  "name": "leak-clip-blender",
+  "job": "job-leak",
+  "engine": "blender",
+  "size": "960x540",
+  "spp": 35,
+  "at": "0-96",
+  "opt": [],
+  "limit": 7000
+ },
+ {
+  "name": "leak-clip-stable",
+  "job": "job-leak",
+  "engine": "stable",
+  "size": "960x540",
+  "spp": 29,
+  "at": "0-96",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ],
+  "limit": 7000
+ },
+ {
+  "name": "leak-clip-dev",
+  "job": "job-leak",
+  "engine": "dev",
+  "size": "960x540",
+  "spp": 29,
+  "at": "0-96",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ],
+  "limit": 7000
+ },
+ {
+  "name": "leak-clip-path",
+  "job": "job-leak",
+  "engine": "path",
+  "size": "960x540",
+  "spp": 56,
+  "at": "0-96",
+  "opt": [
+   "k=4"
+  ],
+  "limit": 7000
+ }
+]

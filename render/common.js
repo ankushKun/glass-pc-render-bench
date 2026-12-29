@@ -18,6 +18,7 @@ export async function load(THREE, GLTFLoader) {
       );
       t.flipY = false;
       t.anisotropy = 16;
+      if (/^knit/.test(n)) t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.generateMipmaps = true;
       t.minFilter = THREE.LinearMipmapLinearFilter;
       t.colorSpace = /_mr|_n$/.test(n) ? THREE.NoColorSpace : THREE.SRGBColorSpace;
@@ -76,6 +77,17 @@ export async function load(THREE, GLTFLoader) {
     }
     return m;
   });
+  const nm = info.moving ?? 0,
+    mv = nm ? await floats("move.bin") : null,
+    moving = [...Array(nm).keys()].map((i) => ({ part: info.parts[mv[i * 26]], mat: mv[i * 26 + 1] }));
+  /** where moving part i is at frame f + u; the shutter is open for half a picture */
+  const moved = (i, f, u) => {
+    const o = (f * nm + i) * 26 + 2,
+      k = u * 2,
+      a = new Float32Array(12);
+    for (let j = 0; j < 12; j++) a[j] = mv[o + j] * (1 - k) + mv[o + 12 + j] * k;
+    return m44(a, 0);
+  };
   const things = [],
     turning = [],
     lights = [],
@@ -136,8 +148,123 @@ export async function load(THREE, GLTFLoader) {
     lights,
     camera,
     turned,
+    moving,
+    moved,
     seconds: (performance.now() - t0) / 1000,
   };
+}
+/** A strand is a guide lock with an offset that turns along it. Both ends of the shutter, as thin three sided tubes. */
+function tubes(tape, G, K, strands, radius) {
+  const n = strands.length / 5,
+    P = new Float32Array(n * K * 9),
+    Q = new Float32Array(n * K * 9),
+    N = new Float32Array(n * K * 9),
+    I = new Uint32Array(n * (K - 1) * 18),
+    c = new Float32Array(K * 3);
+  for (let s = 0, w = 0, t = 0; s < n; s++) {
+    const g = strands[s * 5],
+      r = strands[s * 5 + 1],
+      a0 = strands[s * 5 + 2],
+      tw = strands[s * 5 + 3],
+      len = strands[s * 5 + 4],
+      base = s * K * 3;
+    for (let pose = 0; pose < 2; pose++) {
+      const out = pose ? Q : P;
+      for (let k = 0; k < K; k++) {
+        const kk = k * len,
+          i = Math.min(Math.floor(kk), K - 2),
+          m = kk - i,
+          o = (g * K + i) * 20 + pose * 10,
+          v = k / (K - 1),
+          ca = Math.cos(a0 + tw * v) * r,
+          sa = Math.sin(a0 + tw * v) * r;
+        for (let d = 0; d < 3; d++) {
+          const A = tape[o + d] + tape[o + 4 + d] * ca + tape[o + 7 + d] * sa,
+            B = tape[o + 20 + d] + tape[o + 24 + d] * ca + tape[o + 27 + d] * sa;
+          c[k * 3 + d] = A + (B - A) * m;
+        }
+      }
+      for (let k = 0; k < K; k++) {
+        const a = Math.max(k - 1, 0) * 3,
+          b = Math.min(k + 1, K - 1) * 3;
+        let tx = c[b] - c[a],
+          ty = c[b + 1] - c[a + 1],
+          tz = c[b + 2] - c[a + 2];
+        const l = Math.hypot(tx, ty, tz) || 1;
+        tx /= l;
+        ty /= l;
+        tz /= l;
+        let ux = Math.abs(ty) > 0.9 ? 0 : -tz,
+          uy = Math.abs(ty) > 0.9 ? tz : 0,
+          uz = Math.abs(ty) > 0.9 ? -ty : tx;
+        const ul = Math.hypot(ux, uy, uz) || 1;
+        ux /= ul;
+        uy /= ul;
+        uz /= ul;
+        const wx = ty * uz - tz * uy,
+          wy = tz * ux - tx * uz,
+          wz = tx * uy - ty * ux,
+          rad = radius * (k === K - 1 ? 0.35 : 1);
+        for (let q = 0; q < 3; q++) {
+          const co = [1, -0.5, -0.5][q],
+            si = [0, 0.8660254, -0.8660254][q],
+            j = (base + k * 3 + q) * 3,
+            nx = ux * co + wx * si,
+            ny = uy * co + wy * si,
+            nz = uz * co + wz * si;
+          out[j] = c[k * 3] + nx * rad;
+          out[j + 1] = c[k * 3 + 1] + ny * rad;
+          out[j + 2] = c[k * 3 + 2] + nz * rad;
+          if (!pose) {
+            N[j] = nx;
+            N[j + 1] = ny;
+            N[j + 2] = nz;
+          }
+        }
+      }
+    }
+    for (let k = 0; k < K - 1; k++)
+      for (let q = 0; q < 3; q++) {
+        const a = base + k * 3 + q,
+          b = base + k * 3 + ((q + 1) % 3);
+        I[t++] = a;
+        I[t++] = b;
+        I[t++] = b + 3;
+        I[t++] = a;
+        I[t++] = b + 3;
+        I[t++] = a + 3;
+      }
+  }
+  for (let i = 0; i < Q.length; i++) Q[i] -= P[i];
+  return { P, N, step: Q, I };
+}
+/** Everything that has a new shape in picture f: { name, mat, P, N, step, I, uv } */
+export async function shapes(info, f) {
+  const get = async (n) => (await fetch(`/job/anim/${n}.bin`)).arrayBuffer(),
+    id = String(f).padStart(4, "0");
+  return Promise.all(
+    (info.anim ?? []).map(async (a) => {
+      const b = await get(`${a.name}_${id}`),
+        [n, m] = new Uint32Array(b, 0, 2),
+        mat = info.materials.indexOf(a.material);
+      if (a.kind === "hair") {
+        shapes.strands ??= {};
+        const s = (shapes.strands[a.name] ??= new Float32Array(await get(`${a.name}_strands`)));
+        return { name: a.name, mat, fixed: true, ...tubes(new Float32Array(b, 8), n, m, s, a.radius) };
+      }
+      const F = (o, k) => new Float32Array(b, 8 + o * 4, k);
+      return {
+        name: a.name,
+        mat,
+        fixed: !!a.fixed,
+        P: F(0, n * 3),
+        N: F(n * 3, n * 3),
+        step: F(n * 6, n * 3),
+        I: new Uint32Array(b, 8 + n * 36, m),
+        uv: a.uv ? new Float32Array(await get(`${a.name}_uv`)) : new Float32Array(n * 2),
+      };
+    }),
+  );
 }
 export const vdc = (i, base) => {
   let r = 0,

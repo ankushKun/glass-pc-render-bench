@@ -41,7 +41,7 @@ def tree(root):
 
 def command(j, out):
     e, s, a, x = j["engine"], j["size"], j["at"], j.get("opt", [])
-    env = dict(os.environ)
+    env, job = dict(os.environ), str(W / j.get("job", "job"))
     if e == "blender":
         return (
             [
@@ -51,7 +51,7 @@ def command(j, out):
                 "-P",
                 str(W / "render/blend.py"),
                 "--",
-                str(W / "job"),
+                job,
                 str(out),
                 f"size={s}",
                 f"spp={j['spp']}",
@@ -63,12 +63,13 @@ def command(j, out):
         )
     if e in ("fast", "path"):
         return (
-            ["node", str(W / "render/three.mjs"), e, str(W / "job"), str(out), s, str(j["spp"]), a, *x],
+            ["node", str(W / "render/three.mjs"), e, job, str(out), s, str(j["spp"]), a, *x],
             env,
             W,
         )
     env.update(
-        BENCH_JOB=str(W / "job"),
+        BENCH_JOB=job,
+        BENCH_AT="" if "-" in a else f",{a},",
         BLOODSHOT_DENOISE="oidn",
         BLOODSHOT_OIDN_LIB=OIDN,
         BLOODSHOT_GPU_INFO="1",

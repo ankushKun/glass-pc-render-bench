@@ -1,0 +1,162 @@
+[
+ {
+  "name": "ram-q-blender-8",
+  "job": "job-ram",
+  "engine": "blender",
+  "size": "960x540",
+  "spp": 8,
+  "at": "34,94",
+  "opt": []
+ },
+ {
+  "name": "ram-q-stable-8",
+  "job": "job-ram",
+  "engine": "stable",
+  "size": "960x540",
+  "spp": 8,
+  "at": "34,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-q-dev-8",
+  "job": "job-ram",
+  "engine": "dev",
+  "size": "960x540",
+  "spp": 8,
+  "at": "34,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-q-path-8",
+  "job": "job-ram",
+  "engine": "path",
+  "size": "960x540",
+  "spp": 8,
+  "at": "34,94",
+  "opt": [
+   "k=4"
+  ]
+ },
+ {
+  "name": "ram-q-fast-8",
+  "job": "job-ram",
+  "engine": "fast",
+  "size": "960x540",
+  "spp": 8,
+  "at": "34,94",
+  "opt": []
+ },
+ {
+  "name": "ram-q-blender-32",
+  "job": "job-ram",
+  "engine": "blender",
+  "size": "960x540",
+  "spp": 32,
+  "at": "34,94",
+  "opt": []
+ },
+ {
+  "name": "ram-q-stable-32",
+  "job": "job-ram",
+  "engine": "stable",
+  "size": "960x540",
+  "spp": 32,
+  "at": "34,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-q-dev-32",
+  "job": "job-ram",
+  "engine": "dev",
+  "size": "960x540",
+  "spp": 32,
+  "at": "34,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ]
+ },
+ {
+  "name": "ram-q-path-32",
+  "job": "job-ram",
+  "engine": "path",
+  "size": "960x540",
+  "spp": 32,
+  "at": "34,94",
+  "opt": [
+   "k=8"
+  ]
+ },
+ {
+  "name": "ram-q-fast-32",
+  "job": "job-ram",
+  "engine": "fast",
+  "size": "960x540",
+  "spp": 32,
+  "at": "34,94",
+  "opt": []
+ },
+ {
+  "name": "ram-ref-blender",
+  "job": "job-ram",
+  "engine": "blender",
+  "size": "960x540",
+  "spp": 256,
+  "at": "34,94",
+  "opt": [
+   "seed=7"
+  ],
+  "limit": 2400
+ },
+ {
+  "name": "ram-ref-stable",
+  "job": "job-ram",
+  "engine": "stable",
+  "size": "960x540",
+  "spp": 256,
+  "at": "34,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ],
+  "limit": 2400
+ },
+ {
+  "name": "ram-ref-dev",
+  "job": "job-ram",
+  "engine": "dev",
+  "size": "960x540",
+  "spp": 256,
+  "at": "34,94",
+  "opt": [
+   "BLOODSHOT_DENOISE_AUX=prefilter"
+  ],
+  "limit": 2400
+ },
+ {
+  "name": "ram-ref-path",
+  "job": "job-ram",
+  "engine": "path",
+  "size": "960x540",
+  "spp": 256,
+  "at": "34,94",
+  "opt": [
+   "k=16"
+  ],
+  "limit": 2400
+ },
+ {
+  "name": "ram-ref-fast",
+  "job": "job-ram",
+  "engine": "fast",
+  "size": "960x540",
+  "spp": 256,
+  "at": "34,94",
+  "opt": [],
+  "limit": 2400
+ }
+]
