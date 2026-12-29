@@ -79,6 +79,7 @@ The measured numbers are in [results/experiments/timings.json](results/experimen
 | | |
 |---|---|
 | `scene/` | `build.py` models everything in Blender, `paint.py` draws the textures. Together they write `job/`, the neutral scene folder |
+| `render/bench.blood` | The Bloodshot film. `mkblood.py` copies it into both engine folders |
 | `render/` | One loader per renderer, `bench.py` (runs and measures), `score.py` and `final.py` (quality and summary) |
 | `plans/` | The exact runs, with sample counts and options |
 | `results/results.jsonl` | Every measured run |
