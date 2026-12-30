@@ -75,7 +75,8 @@ Differences to Blender, five times brighter, from the clean references: [PC clos
 
 - One machine. Normal desktop apps were open, so the graphics chip was sometimes up to a third busy before a run started.
 - **Hair is not the same everywhere.** Bloodshot grows 14 strands from each simulated lock with its own hair primitive and shading. Blender gets the same number of strands as curves with its hair shading. Both three.js renderers get three-sided tubes with a normal surface.
-- three-gpu-pathtracer has no motion blur, so each picture is the average of four or eight moments. Its WebGPU version is marked as not yet stable. Its scarf comes out in a different brightness, which I haven't explained.
+- three-gpu-pathtracer has no motion blur, so each picture is the average of four or eight moments. Its WebGPU version is marked as not yet stable.
+- **The three.js pictures and clips of the ram here still show the scarf with its pattern upside down,** so its stripes sit in the wrong places and light up in the delta pictures. That was a mistake in my loader (`render/common.js`), fixed on 30 December 2026. With the fix, the clean picture 94 of the path tracer is 10.0 RMS from Blender instead of 20.7. The clips were not timed again.
 - Bloodshot's area lights are solid panels, Cycles' are not. In the PC scene, two of them show up as dark strips in the glass. In the other two scenes all lamps stand in front, where nobody sees their backs.
 - Bloodshot 0.1.1 writes 8-bit pictures here, because 16-bit output didn't work with a lens. Dev writes 16-bit.
 - The browser was Chromium 158. `setup.sh` installs the version that the pinned `playwright-core` asks for, so three.js pictures can differ slightly.

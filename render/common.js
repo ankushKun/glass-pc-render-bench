@@ -261,7 +261,8 @@ export async function shapes(info, f) {
         N: F(n * 3, n * 3),
         step: F(n * 6, n * 3),
         I: new Uint32Array(b, 8 + n * 36, m),
-        uv: a.uv ? new Float32Array(await get(`${a.name}_uv`)) : new Float32Array(n * 2),
+        // the files count v from the bottom, and the pictures are loaded with v from the top, as glTF wants it
+        uv: a.uv ? new Float32Array(await get(`${a.name}_uv`)).map((v, i) => (i % 2 ? 1 - v : v)) : new Float32Array(n * 2),
       };
     }),
   );
