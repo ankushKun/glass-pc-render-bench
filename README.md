@@ -57,6 +57,7 @@ Differences to Blender, five times brighter, from the clean references: [PC clos
 - **Wool:** Blender needs 299 seconds, Bloodshot more than half an hour. One sample of wool gets more expensive the more samples you ask for: 0.31 seconds at 8 samples, 2.7 at 256.
 - **Bloodshot dev is slower than 0.1.1** in all three scenes, by 8 to 23%.
 - **A similar growth in the PC scene is already fixed.** [#813](https://github.com/anomalyco/bloodshot/pull/813) landed 46 minutes after the report. With `c5612c0`, a 768-sample picture takes 73 seconds instead of 111.
+- **Part of that is gone again.** `5c37f59`, 17 commits later on the same morning, needs 85 seconds for that picture. At 32 samples it traces about 30% slower than 0.1.1, up from 22%. The wool is unchanged.
 - **The three.js path tracer** gets glass and water right in a browser. It has no hair, so the wool becomes 4.5 million triangles, and it still finishes close to Bloodshot.
 
 ![Wool gets slower with every sample](results/images/chart-wool.png)
