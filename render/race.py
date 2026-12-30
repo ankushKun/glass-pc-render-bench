@@ -1,9 +1,11 @@
-"""The clips drawn at the speed they were really made, sped up. race.py KEY|pc OUT.mp4 [TIMES FASTER] [NOTE for three.js fast]"""
+"""The clips drawn at the speed they were really made, sped up. race.py KEY|pc OUT.mp4 [TIMES FASTER] [NOTE for three.js fast]
+
+A finished clip plays once at normal speed, stops on its last picture, turns dim and grey, and shows its time."""
 
 import json, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 KEY = sys.argv[1]
 S = Path(__file__).resolve().parent.parent / "out"
@@ -44,8 +46,9 @@ def times(e):
 
 TM = {e: times(e) for e, *_ in O}
 END = {e: T[e]["total"] for e, *_ in O}
-LEN = int((max(END.values()) / X + 4) * FPS)
-PIC = {}
+PLAY, FADE, HOLD = 96 / 24, 0.5, 3.5
+LEN = int((0.5 + max(END.values()) / X + PLAY + FADE + HOLD) * FPS)
+PIC, DIM = {}, {}
 
 
 def load():
@@ -56,6 +59,12 @@ def load():
             .resize((CW, CH), Image.LANCZOS)
             for i in range(96)
         ]
+        DIM[e] = ImageEnhance.Brightness(ImageEnhance.Color(PIC[e][-1]).enhance(0.15)).enhance(0.35)
+
+
+def spoken(s):
+    m, s = divmod(round(s), 60)
+    return " ".join(([f"{m} min"] if m else []) + ([f"{s} s"] if s else []))
 
 
 def draw(n):
@@ -76,8 +85,19 @@ def draw(n):
         done = sum(q <= t for q in TM[e])
         fin = t >= END[e]
         if fin:
-            k = int((n / FPS - 0.5 - END[e] / X) * 24) % 96
-            I.paste(PIC[e][k], (x, y))
+            age = n / FPS - 0.5 - END[e] / X
+            a = min(max(0, (age - PLAY) / FADE), 1)
+            I.paste(Image.blend(PIC[e][min(int(age * 24), 95)], DIM[e], a), (x, y))
+            if a:
+                layer = Image.new("L", (CW, CH), 0)
+                ImageDraw.Draw(layer).text(
+                    (CW / 2, CH * 0.84),
+                    spoken(END[e]),
+                    font=font(76, "Bold"),
+                    fill=round(255 * a),
+                    anchor="mm",
+                )
+                I.paste((240, 244, 246), (x, y), layer)
         elif done:
             I.paste(PIC[e][done - 1], (x, y))
         else:
